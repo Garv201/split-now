@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SplitNow - Split Expenses Locally</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/fontawesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body> <!-- Login Modal -->
+    <div id="loginModal" class="modal active">
+        <div class="modal-content">
+            <div class="logo"> <i class="fas fa-users"></i>
+                <h1>SplitNow</h1>
+            </div>
+            <form id="loginForm">
+                <div class="input-group"> <i class="fas fa-envelope"></i> <input type="email" id="loginEmail"
+                        placeholder="Email" required> </div>
+                <div class="input-group"> <i class="fas fa-lock"></i> <input type="password" id="loginPassword"
+                        placeholder="Password" required> </div> <button type="submit"
+                    class="btn btn-primary">Login</button>
+            </form>
+            <button id="showRegister" class="btn btn-secondary">Create Account</button>
+            <p class="error" id="loginError"></p>
+        </div>
+    </div> <!-- Register Modal -->
+    <div id="registerModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="logo"> <i class="fas fa-users"></i>
+                <h1>SplitNow</h1>
+            </div>
+            <form id="registerForm">
+                <div class="input-group"> <i class="fas fa-user"></i> <input type="text" id="regName"
+                        placeholder="Full Name" required> </div>
+                <div class="input-group"> <i class="fas fa-envelope"></i> <input type="email" id="regEmail"
+                        placeholder="Email" required> </div>
+                <div class="input-group"> <i class="fas fa-phone"></i> <input type="tel" id="regMobile"
+                        placeholder="Mobile"> </div>
+                <div class="input-group"> <i class="fas fa-lock"></i> <input type="password" id="regPassword"
+                        placeholder="Password" required> </div> <button type="submit" class="btn btn-primary">Create
+                    Account</button>
+            </form> <button id="showLogin" class="btn btn-secondary">Have Account? Login</button>
+            <p class="error" id="registerError"></p>
+        </div>
+    </div> <!-- Dashboard -->
+    <div id="dashboard" class="dashboard hidden">
+        <nav class="navbar">
+            <div class="nav-brand"> <i class="fas fa-users"></i> <span>SplitNow</span> </div>
+            <div class="nav-user"> <span id="userName"></span> <button id="logoutBtn" class="btn btn-outline logout-button"> <i
+                        class="fas fa-sign-out-alt"></i> Logout</button> </div>
+        </nav>
+        <div class="container">
+            <div class="dashboard-grid">
+                <div class="groups-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-group"></i> Your Groups</h2> <button id="createGroupBtn"
+                            class="btn btn-primary"> <i class="fas fa-plus"></i> New Group </button>
+                    </div>
+                    <div id="groupsList" class="groups-list"></div>
+                </div>
+                <div class="balance-section">
+                    <h3>Your Balance</h3>
+                    <div class="balance-card">
+                        <div class="balance-amount" id="totalBalance">₹0</div>
+                        <div class="balance-details">
+                            <div id="balanceBreakdown" class="balance-breakdown"></div>
+                            <h4>Settlements</h4>
+                            <ul id="settlementsList" class="settlements-list"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> <!-- Create Group Modal -->
+    <div id="createGroupModal" class="modal hidden">
+        <div class="modal-content">
+            <h3><i class="fas fa-group"></i> Create New Group</h3>
+            <form id="groupForm">
+                <div class="input-group"> <i class="fas fa-hashtag"></i> <input type="text" id="groupName"
+                        placeholder="Group Name" required> </div>
+                <div class="input-group"> <i class="fas fa-comment"></i> <textarea id="groupDesc"
+                        placeholder="Description (optional)"></textarea> </div> <button type="submit"
+                    class="btn btn-primary">Create Group</button> <button type="button" id="closeGroupModal"
+                    class="btn btnsecondary">Cancel</button>
+            </form>
+        </div>
+    </div> <!-- Add Member Modal -->
+    <div id="addMemberModal" class="modal hidden">
+        <div class="modal-content">
+            <h3><i class="fas fa-user-plus"></i> Add Member</h3>
+            <form id="memberForm">
+                <div class="input-group"> <i class="fas fa-envelope"></i> <input type="email" id="memberEmail"
+                        placeholder="Member Email" required> </div> <button type="submit" class="btn btn-primary">Add
+                    Member</button> <button type="button" id="closeMemberModal" class="btn btnsecondary">Cancel</button>
+            </form>
+            <p class="error" id="memberError"></p>
+        </div>
+    </div> <!-- Group Detail Modal -->
+    <div id="groupDetailModal" class="modal hidden">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 id="groupTitle"></h3> <button id="closeGroupDetail" class="close-btn">&times;</button>
+            </div>
+            <div class="group-content">
+                <p id="groupDescription" class="group-description"></p>
+                <div class="group-actions-row"> <button id="showAddMemberModal" class="btn btn-outline"><i
+                            class="fas fa-user-plus"></i> Add Member</button> <button id="addExpenseBtn"
+                        class="btn btn-primary"><i class="fas faplus"></i> Add Expense</button> <button id="settleGroupBtn" class="btn btn-secondary">Settle Group</button> <button id="deleteGroupBtn" class="btn btn-danger">Delete Group</button> </div>
+                <div class="group-detail-grid">
+                    <div class="group-panel">
+                        <h4>Members</h4>
+                        <ul id="membersList" class="member-list"></ul>
+                    </div>
+                    <div class="group-panel">
+                        <h4>Expenses</h4>
+                        <ul id="expensesList" class="expenses-list"></ul>
+                    </div>
+                </div>
+                <div class="balance-panel">
+                    <h4>Group Balances</h4>
+                    <ul id="groupBalances" class="balances-list"></ul>
+                </div>
+                <div class="settlement-panel">
+                    <h4>Settlements</h4>
+                    <ul id="groupSettlements" class="balances-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div> <!-- Add Expense Modal -->
+    <div id="addExpenseModal" class="modal hidden">
+        <div class="modal-content">
+            <h3><i class="fas fa-money-bill-wave"></i> Add Expense</h3>
+            <form id="expenseForm"> <input type="hidden" id="expenseGroupId">
+                <div class="input-group"> <i class="fas fa-comment-dollar"></i> <input type="text" id="expenseDesc"
+                        placeholder="Description" required> </div>
+                <div class="input-group"> <i class="fas fa-rupee-sign"></i> <input type="number" id="expenseAmount"
+                        placeholder="Amount" step="0.01" required> </div>
+                <div class="input-group"> <i class="fas fa-user-check"></i> <select id="paidBy" required></select>
+                </div>
+                <div class="input-group"> <label>Split Type:</label> <select id="splitType">
+                        <option value="equal">Split Equally</option>
+                    </select> </div>
+                <div class="input-group" id="splitDetails"></div> <button type="submit" class="btn btn-primary">Add
+                    Expense</button> <button type="button" id="closeExpenseModal"
+                    class="btn btnsecondary">Cancel</button>
+            </form>
+            <p class="error" id="expenseError"></p>
+        </div>
+    </div>
+    <div id="confirmModal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="confirmTitle">Confirm Action</h3>
+            <p id="confirmMessage" style="margin-top: 16px; color: #374151;"></p>
+            <div class="group-actions-row" style="justify-content: flex-end; margin-top: 24px;">
+                <button id="cancelConfirmBtn" class="btn btn-secondary">Cancel</button>
+                <button id="confirmActionBtn" class="btn btn-danger">Confirm</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
